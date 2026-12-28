@@ -1,0 +1,8 @@
+{
+  "name": "CPython json.tool file input",
+  "producer": {
+    "argv": ["{python}", "{env:ROUNDTRIP_ROOT}/emit_fixture.py"]
+  },
+  "consumer": {"argv": ["{python}", "-m", "json.tool", "{artifact}"]},
+  "consumer_stdout_json": true
+}

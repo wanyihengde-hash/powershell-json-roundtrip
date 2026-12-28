@@ -1,0 +1,32 @@
+{
+  "name": "pipx snapshot restore",
+  "producer": {
+    "argv": ["{python}", "-m", "pipx", "list", "--output", "json"],
+    "env": {
+      "PIPX_HOME": "{env:ROUNDTRIP_PIPX_SOURCE}",
+      "PIPX_BIN_DIR": "{env:ROUNDTRIP_PIPX_SOURCE}/bin",
+      "PIPX_MAN_DIR": "{env:ROUNDTRIP_PIPX_SOURCE}/man"
+    }
+  },
+  "consumer": {
+    "argv": ["{python}", "-m", "pipx", "install-all", "{artifact}"],
+    "env": {
+      "PIPX_HOME": "{case_dir}/pipx-home",
+      "PIPX_BIN_DIR": "{case_dir}/bin",
+      "PIPX_MAN_DIR": "{case_dir}/man",
+      "PIPX_COMPLETION_DIR": "{case_dir}/completions",
+      "UV_OFFLINE": "1",
+      "UV_PYTHON_DOWNLOADS": "never"
+    }
+  },
+  "verify": {
+    "argv": ["{python}", "-m", "pipx", "list", "--short"],
+    "env": {
+      "PIPX_HOME": "{case_dir}/pipx-home",
+      "PIPX_BIN_DIR": "{case_dir}/bin",
+      "PIPX_MAN_DIR": "{case_dir}/man",
+      "PIPX_COMPLETION_DIR": "{case_dir}/completions"
+    },
+    "stdout_contains": "pycowsay 0.0.0.2"
+  }
+}
