@@ -13,7 +13,8 @@ from roundtrip import run_mode
 
 class NormalizeJsonTest(unittest.TestCase):
     @unittest.skipUnless(
-        shutil.which("powershell.exe"), "Windows PowerShell is not installed"
+        sys.platform == "win32" and shutil.which("powershell.exe"),
+        "requires Windows Python and Windows PowerShell",
     )
     def test_real_windows_powershell_artifact_round_trip(self):
         config = {

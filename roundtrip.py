@@ -119,11 +119,16 @@ def check(result, phase, row):
 
 
 def run_mode(case, suite, mode, baseline):
+    row = {"mode": mode, "status": "error"}
+    if mode in SHELLS and sys.platform != "win32":
+        return row | {
+            "phase": "setup",
+            "message": "PowerShell modes require Windows Python; WSL interop is not supported",
+        }, None
     work = suite / mode
     work.mkdir()
     artifact = work / "artifact.json"
     names = {"artifact": str(artifact), "case_dir": str(work), "python": sys.executable}
-    row = {"mode": mode, "status": "error"}
     phase = "producer"
     try:
         argv, env = command(case["producer"], names)

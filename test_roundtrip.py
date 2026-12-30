@@ -77,6 +77,18 @@ class RoundtripTest(unittest.TestCase):
             [row["status"] for row in report["cases"]], ["passed", "error"]
         )
 
+    def test_non_windows_python_does_not_launch_powershell_via_interop(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(roundtrip.sys, "platform", "linux"),
+            patch.object(roundtrip, "command") as command,
+        ):
+            row, payload = roundtrip.run_mode(case(), Path(tmp), "ps51", None)
+        command.assert_not_called()
+        self.assertIsNone(payload)
+        self.assertEqual((row["status"], row["phase"]), ("error", "setup"))
+        self.assertIn("Windows Python", row["message"])
+
 
 if __name__ == "__main__":
     unittest.main()

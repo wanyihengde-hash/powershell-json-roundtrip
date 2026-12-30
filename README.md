@@ -17,7 +17,7 @@ The adapter validates UTF-8 (with or without a BOM) and BOM-marked UTF-16 before
 
 ## Try the independent example
 
-From this directory in PowerShell with Python 3.10 or newer:
+Use native Windows Python 3.10 or newer for the PowerShell test harness. Run these commands from this directory in PowerShell:
 
 ```powershell
 $env:ROUNDTRIP_ROOT = (Get-Location).Path
@@ -26,6 +26,8 @@ python -m unittest -v
 ```
 
 On CPython 3.13.7, raw bytes and PowerShell 7 passed; Windows PowerShell 5.1 generated UTF-16LE with a BOM and `json.tool` rejected it. This is an observed input compatibility difference, not a claim that CPython promises to accept every encoding. The demo intentionally exits 1 when any requested case fails. Use `--mode ps51` or `--mode ps7` for one shell plus the raw control. Missing requested shells produce errors, not passes. Use `--output-dir` to keep artifacts in a new subdirectory.
+
+The converter also runs on Linux and WSL. Run the PowerShell harness from Windows Python: a visible `powershell.exe` on WSL's `PATH` does not make Linux paths usable by that executable.
 
 ## Local compatibility evidence
 
